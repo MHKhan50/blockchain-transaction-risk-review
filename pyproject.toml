@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blockchain-transaction-risk-review"
+version = "0.1.0"
+description = "Risk review of Bitcoin transactions on the Elliptic dataset: tabular models and a GCN on a temporal split, with an analyst review-queue view."
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Muzammal Hussain"}]
+dependencies = ["numpy", "pandas", "scikit-learn"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+txrisk = "txrisk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
