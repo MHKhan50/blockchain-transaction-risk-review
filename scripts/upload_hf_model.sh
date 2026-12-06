@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/.."
 python3 -m pip install --user -q kaggle skops huggingface_hub scikit-learn pandas
 [ -f data/elliptic/elliptic_bitcoin_dataset/elliptic_txs_features.csv ] || [ -n "$(find data/elliptic -name elliptic_txs_features.csv 2>/dev/null)" ] || \
-  python3 -m kaggle datasets download -d ellipticco/elliptic-data-set -p data/elliptic --unzip
+  python3 -c "import sys; from kaggle.cli import main; sys.argv = ['kaggle', 'datasets', 'download', '-d', 'ellipticco/elliptic-data-set', '-p', 'data/elliptic', '--unzip']; main()"
 PYTHONPATH=src python3 scripts/export_model.py data/elliptic hf_model
 cp hf/README.md hf_model/README.md
 python3 - <<'P'
