@@ -70,4 +70,4 @@ PYTHONPATH=src python3 -m txrisk.cli --data path/to/elliptic_bitcoin_dataset --o
 - Kipf, T. N. and Welling, M. (2017). Semi-supervised classification with graph convolutional networks. ICLR.
 
 ## Licence and citation
-Code: MIT. See `CITATION.cff`. The Elliptic data keeps its own terms (see the Kaggle page).
+Code: MIT. See `CITATION.cff`. The Elliptic data is CC BY-NC-ND 4.0 (see the Kaggle page) and is not redistributed; the trained model on Hugging Face is for non-commercial research only.

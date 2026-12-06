@@ -1,5 +1,6 @@
 ---
-license: mit
+license: other
+license_name: research-non-commercial
 library_name: sklearn
 tags: [tabular-classification, anti-money-laundering, bitcoin, elliptic, distribution-shift, human-in-the-loop]
 pipeline_tag: tabular-classification
@@ -36,7 +37,13 @@ review_first = scores.argsort()[::-1]
 ## Training
 Temporal split as in Weber et al. (2019): fit on steps 1-29, choose the threshold on 30-34, refit on 1-34; test on
 35-49. Labelled transactions only (4,545 illicit, 42,019 licit). The Elliptic data is not included; get it from
-Kaggle (`ellipticco/elliptic-data-set`) under its own terms.
+Kaggle (`ellipticco/elliptic-data-set`, CC BY-NC-ND 4.0).
+
+## Licence
+The Elliptic data is licensed **CC BY-NC-ND 4.0** (non-commercial, no derivatives). These weights were learned from
+it, so they are shared **for non-commercial research only**, with attribution to Elliptic and Weber et al. (2019);
+they must not be used commercially. If the data owner considers trained weights a derivative, the weights will be
+withdrawn. The code in the GitHub repository is MIT.
 
 ## References
 - Weber, M. et al. (2019). Anti-money laundering in Bitcoin: experimenting with graph convolutional networks for
