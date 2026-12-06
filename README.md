@@ -3,7 +3,7 @@
 **Which Bitcoin transactions should a human analyst look at first, and how well do flagging models hold up as the
 market changes over time?**
 
-Version `0.1.0` · Python 3.9+ · numpy, pandas, scikit-learn (PyTorch for the GCN) · Kaggle GPU
+Version `0.1.0` · Python 3.9+ · numpy, pandas, scikit-learn (PyTorch for the GCN) · Kaggle (CPU is enough)
 
 A flag from a model is not proof of wrongdoing. This project ranks transactions for **human review**. It never
 blocks, freezes or reports anything by itself.
@@ -29,8 +29,34 @@ The data is read from Kaggle and is not redistributed here.
   reviewed?
 
 ## Results
-To be filled after the Kaggle run (`notebooks/kaggle_elliptic_risk_review.ipynb`, notebook name **Bitcoin
-Transaction Risk Review (GPU)**).
+Kaggle CPU run of 6 December 2026, test steps 35–49, 3 seeds; full tables in `results/kaggle-2026-12-06/report.md`.
+
+| Model (features) | Illicit F1 (± SD over seeds) | Precision | Recall | PR-AUC | Review queue, 25 per step: share illicit / share of all illicit reviewed |
+|---|---|---|---|---|---|
+| **Gradient boosting (all)** | **0.800 ± 0.006** | 0.894 | 0.725 | **0.805** | **0.56 / 0.19** |
+| Random forest (local) | 0.764 ± 0.001 | 0.844 | 0.698 | 0.772 | 0.55 / 0.19 |
+| Gradient boosting (local) | 0.754 ± 0.009 | 0.803 | 0.712 | 0.788 | 0.55 / 0.19 |
+| Random forest (all) | 0.738 ± 0.056 | 0.757 | 0.732 | 0.785 | 0.54 / 0.19 |
+| GCN (local) | 0.510 ± 0.004 | 0.515 | 0.504 | 0.507 | 0.39 / 0.14 |
+| Logistic (local) | 0.484 | 0.390 | 0.640 | 0.253 | 0.14 / 0.05 |
+| GCN (all) | 0.469 ± 0.006 | 0.528 | 0.423 | 0.468 | 0.37 / 0.13 |
+| Logistic (all) | 0.434 | 0.376 | 0.512 | 0.291 | 0.24 / 0.08 |
+
+Illicit F1 per test step, gradient boosting (all): 0.97, 0.89, 0.78, 0.93, 0.94, 0.77, 0.95, 0.86 for steps 35–42,
+then **0.00, 0.05, 0.00, 0.18, 0.00, 0.00, 0.03** for steps 43–49.
+
+**What the numbers say**
+1. **Tree ensembles beat the graph network by a wide margin** (F1 0.80 against 0.51), as Weber et al. found. The
+   GCN here scores lower than in their paper (0.63); it is a plain two-layer model without their tuning, so the gap
+   should be read as "a simple GCN does not help", not as a final verdict on graph models.
+2. **Every model collapses at step 43 and does not recover.** After the dark-market closure, F1 drops to about zero for
+   all eight settings. A model trained on the past cannot flag a new pattern of illicit activity; the headline F1 hides
+   this, because most of it comes from the first eight test steps.
+3. **Review capacity, not the model, limits what gets caught.** With 25 reviews per time step, more than half of the
+   reviewed transactions are illicit, but only about a fifth of all illicit transactions are ever reviewed. Better
+   ranking helps little once the queue is full; the trade-off is analyst time.
+4. **The aggregated neighbourhood features help boosting but not the forest** (0.800 against 0.754 for boosting;
+   0.738 ± 0.056 against 0.764 for the forest, which also becomes unstable across seeds).
 
 ## Run
 ```bash
