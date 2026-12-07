@@ -80,6 +80,9 @@ def scores(arch, X, edges, y, train_mask, hidden, lr, epochs, dropout, seed=0, c
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--data", default="data/elliptic")
     ap.add_argument("--out", default="results/graph_sweep"); ap.add_argument("--threads", type=int, default=6)
+    ap.add_argument("--archs", default="gcn,gcn_skip,sage", help="comma-separated subset of gcn, gcn_skip, sage")
+    ap.add_argument("--small-grid", action="store_true",
+                    help="only hidden 64/256 with lr 0.01, 1000 epochs, dropout 0.3 (the best region for GCN)")
     a = ap.parse_args(argv)
     import torch
     torch.set_num_threads(a.threads)
@@ -87,10 +90,13 @@ def main(argv=None):
     tr = (d.step <= TRAIN_END) & (d.y >= 0); fit = tr & (d.step < VAL_START); val = tr & (d.step >= VAL_START)
     log = o / "validation.jsonl"
     done = {(r["arch"], r["features"], tuple(r["setting"])) for r in map(json.loads, log.open())} if log.exists() else set()
-    final = {}
-    for arch, feats in itertools.product(("gcn", "gcn_skip", "sage"), ("local", "all")):
+    final = json.loads((o / "summary.json").read_text()) if (o / "summary.json").exists() else {}
+    grid = [g for g in GRID if g[1:] == (1e-2, 1000, 0.3)] if a.small_grid else GRID
+    for arch, feats in itertools.product(a.archs.split(","), ("local", "all")):
+        if f"{arch} ({feats})" in final:
+            continue
         X = d.X[:, LOCAL] if feats == "local" else d.X
-        for g in GRID:
+        for g in grid:
             if (arch, feats, tuple(g)) in done:
                 continue
             s = scores(arch, X, d.edges, d.y, fit, *g)
@@ -99,7 +105,8 @@ def main(argv=None):
             with log.open("a") as f:
                 f.write(json.dumps({"arch": arch, "features": feats, "setting": list(g), "val_f1": float(f1), "thr": thr}) + "\n")
             print(f"{arch} {feats} {g}: validation F1 {f1:.3f}", flush=True)
-        rows = [r for r in map(json.loads, log.open()) if r["arch"] == arch and r["features"] == feats]
+        rows = [r for r in map(json.loads, log.open()) if r["arch"] == arch and r["features"] == feats
+                and tuple(r["setting"]) in set(map(tuple, grid))]
         best = max(rows, key=lambda r: r["val_f1"])
         runs = []
         for seed in (0, 1, 2):
