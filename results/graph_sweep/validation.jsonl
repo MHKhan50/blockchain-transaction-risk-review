@@ -1,0 +1,8 @@
+{"arch": "sage", "features": "local", "setting": [64, 0.01, 1000, 0.3], "val_f1": 0.8717105263157895, "thr": 0.62}
+{"arch": "sage", "features": "local", "setting": [256, 0.01, 1000, 0.3], "val_f1": 0.9127052722558341, "thr": 0.82}
+{"arch": "sage", "features": "all", "setting": [64, 0.01, 1000, 0.3], "val_f1": 0.9193682460515378, "thr": 0.7}
+{"arch": "sage", "features": "all", "setting": [256, 0.01, 1000, 0.3], "val_f1": 0.8915054667788057, "thr": 0.49999999999999994}
+{"arch": "gcn_skip", "features": "local", "setting": [64, 0.01, 1000, 0.3], "val_f1": 0.7203867848509267, "thr": 0.69}
+{"arch": "gcn_skip", "features": "local", "setting": [256, 0.01, 1000, 0.3], "val_f1": 0.7463203463203463, "thr": 0.7999999999999999}
+{"arch": "gcn_skip", "features": "all", "setting": [64, 0.01, 1000, 0.3], "val_f1": 0.8416666666666667, "thr": 0.5399999999999999}
+{"arch": "gcn_skip", "features": "all", "setting": [256, 0.01, 1000, 0.3], "val_f1": 0.8660488626790227, "thr": 0.5099999999999999}
