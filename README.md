@@ -46,9 +46,9 @@ Illicit F1 per test step, gradient boosting (all): 0.97, 0.89, 0.78, 0.93, 0.94,
 then **0.00, 0.05, 0.00, 0.18, 0.00, 0.00, 0.03** for steps 43–49.
 
 **What the numbers say**
-1. **Tree ensembles beat the graph network by a wide margin** (F1 0.80 against 0.51), as Weber et al. found. The
-   GCN here scores lower than in their paper (0.63); it is a plain two-layer model without their tuning, so the gap
-   should be read as "a simple GCN does not help", not as a final verdict on graph models.
+1. **Tree ensembles beat every graph network, even tuned** (F1 0.80 against at most 0.68; see *Tuned graph networks*
+   below), as Weber et al. found. GraphSAGE, which keeps a node's own features separate from its neighbours', is the
+   best graph model; plain GCN stays near 0.5 however it is tuned.
 2. **Every model collapses at step 43 and does not recover.** After the dark-market closure, F1 drops to about zero for
    all eight settings. A model trained on the past cannot flag a new pattern of illicit activity; the headline F1 hides
    this, because most of it comes from the first eight test steps.
@@ -64,10 +64,36 @@ python3 -m pytest -q
 PYTHONPATH=src python3 -m txrisk.cli --data path/to/elliptic_bitcoin_dataset --out results --seeds 3
 ```
 
+## Tuned graph networks (v0.2)
+The main run used one untuned GCN. `python -m txrisk.graph_sweep` tunes three graph networks on the same temporal
+split: GCN, GCN with a skip connection of the node's own features, and GraphSAGE with mean aggregation (Hamilton et
+al., 2017). Every setting is chosen on validation steps 30-34, then the best one is refitted on steps 1-34 with three
+seeds and tested once on 35-49. GCN used the full grid (hidden 64/256, learning rate 0.001/0.01, 300/1000 epochs,
+dropout 0/0.3). The other two used the region where GCN did best (learning rate 0.01, 1000 epochs, dropout 0.3).
+Results are in `results/graph_sweep/`.
+
+| Model (features) | Validation F1 (steps 30-34) | Test F1 (steps 35-49) |
+|---|---|---|
+| GCN, tuned (local) | 0.81 | 0.476 |
+| GCN, tuned (all) | 0.84 | 0.510 |
+| GCN with skip (local) | 0.75 | 0.537 ± 0.016 |
+| GCN with skip (all) | 0.87 | 0.602 ± 0.031 |
+| **GraphSAGE (local)** | 0.91 | **0.684 ± 0.007** |
+| GraphSAGE (all) | 0.92 | 0.667 ± 0.040 |
+| Gradient boosting (all), main run | | **0.800 ± 0.006** |
+
+- **Tuning a plain GCN does not help.** It scores 0.84 on validation but 0.51 on test. GCN averages a node's features
+  with its neighbours' and loses the node's own evidence.
+- **Keeping the node's own features helps.** The skip connection adds 0.06-0.09, and GraphSAGE adds 0.17. Its 0.68 is
+  above the 0.63 that Weber et al. report for their GCN.
+- **Every graph model still falls well short of gradient boosting**, and every one drops sharply from validation to
+  test. The temporal shift around step 43 hurts all of them.
+
 ## References
 - Weber, M. et al. (2019). Anti-money laundering in Bitcoin: experimenting with graph convolutional networks for
   financial forensics. KDD Workshop on Anomaly Detection in Finance.
 - Kipf, T. N. and Welling, M. (2017). Semi-supervised classification with graph convolutional networks. ICLR.
+- Hamilton, W. L., Ying, R. and Leskovec, J. (2017). Inductive representation learning on large graphs. NeurIPS.
 
 ## Licence and citation
 Code: MIT. See `CITATION.cff`. The Elliptic data is CC BY-NC-ND 4.0 (see the Kaggle page) and is not redistributed; the trained model on Hugging Face is for non-commercial research only.
