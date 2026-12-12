@@ -1,5 +1,7 @@
 # Blockchain Transaction Risk Review
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128639.svg)](https://doi.org/10.5281/zenodo.25128639)
+
 **Which Bitcoin transactions should a human analyst look at first, and how well do flagging models hold up as the
 market changes over time?**
 
