@@ -44,6 +44,8 @@ Kaggle CPU run of 6 December 2026, test steps 35–49, 3 seeds; full tables in `
 | GCN (all) | 0.469 ± 0.006 | 0.528 | 0.423 | 0.468 | 0.37 / 0.13 |
 | Logistic (all) | 0.434 | 0.376 | 0.512 | 0.291 | 0.24 / 0.08 |
 
+![Illicit F1 and PR-AUC by model](figures/results_f1.png)
+
 Illicit F1 per test step, gradient boosting (all): 0.97, 0.89, 0.78, 0.93, 0.94, 0.77, 0.95, 0.86 for steps 35–42,
 then **0.00, 0.05, 0.00, 0.18, 0.00, 0.00, 0.03** for steps 43–49.
 
