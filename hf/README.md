@@ -1,7 +1,6 @@
 ---
 license: other
 license_name: research-non-commercial
-library_name: sklearn
 tags: [tabular-classification, anti-money-laundering, bitcoin, elliptic, distribution-shift, human-in-the-loop]
 pipeline_tag: tabular-classification
 ---
@@ -27,9 +26,12 @@ best setting of the study *Blockchain Transaction Risk Review*: illicit-class F1
 
 ## Use
 ```python
-import skops.io as sio, json
-clf = sio.load("model.skops", trusted=sio.get_untrusted_types(file="model.skops"))
-thr = json.load(open("config.json"))["threshold"]
+import json, os, skops.io as sio
+from huggingface_hub import snapshot_download
+d = snapshot_download("MHkhan50/elliptic-bitcoin-risk-ranker-gbm")
+f = os.path.join(d, "model.skops")
+clf = sio.load(f, trusted=sio.get_untrusted_types(file=f))
+thr = json.load(open(os.path.join(d, "config.json")))["threshold"]
 scores = clf.predict_proba(X)[:, 1]   # X: the 165 Elliptic features (time step column dropped)
 review_first = scores.argsort()[::-1]
 ```
