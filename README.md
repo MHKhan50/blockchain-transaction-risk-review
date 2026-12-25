@@ -94,6 +94,16 @@ Results are in `results/graph_sweep/`.
 - **Every graph model still falls well short of gradient boosting**, and every one drops sharply from validation to
   test. The temporal shift around step 43 hurts all of them.
 
+## Limitations
+
+- One dataset and one temporal split (train 1–34, test 35–49), as in Weber et al. Results after the dark-market
+  closure at step 43 show that no model here generalises to a new pattern of illicit activity.
+- The 166 features are anonymised, so the error analysis cannot say *why* a transaction looks illicit. That limits
+  what an analyst can do with a flag.
+- Labels cover about 23% of transactions (4,545 illicit, 42,019 licit). The review-queue numbers count only labelled
+  transactions, so they say nothing about the unknown majority.
+- The graph sweep tunes three architectures on one validation window. Newer temporal graph models are not compared.
+
 ## References
 - Weber, M. et al. (2019). Anti-money laundering in Bitcoin: experimenting with graph convolutional networks for
   financial forensics. KDD Workshop on Anomaly Detection in Finance.
