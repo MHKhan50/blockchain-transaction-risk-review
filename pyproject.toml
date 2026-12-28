@@ -13,6 +13,7 @@ dependencies = ["numpy", "pandas", "scikit-learn"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
+queue = ["skops>=0.10", "huggingface_hub>=0.23"]
 
 [project.scripts]
 txrisk = "txrisk.cli:main"

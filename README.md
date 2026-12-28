@@ -63,6 +63,25 @@ then **0.00, 0.05, 0.00, 0.18, 0.00, 0.00, 0.03** for steps 43–49.
 4. **The aggregated neighbourhood features help boosting but not the forest** (0.800 against 0.754 for boosting;
    0.738 ± 0.056 against 0.764 for the forest, which also becomes unstable across seeds).
 
+## Use it: the analyst's review queue
+
+```bash
+pip install -e ".[queue]"
+python -m txrisk.queue --features new_period.csv --budget 25 --out queue.csv --reference good_period.csv
+```
+
+Scores new transactions (Elliptic feature format) with the released gradient-boosting model and its threshold
+(Hugging Face `MHkhan50/elliptic-bitcoin-risk-ranker-gbm`), and writes the top `--budget` per time step: finding 3
+says review capacity, not the model, limits what gets caught, so the queue is sized to the team.
+
+Finding 2 says every model went blind after step 43 and the scores gave no sign of it. So, given `--reference`
+features from a period the model handled well, the tool computes the population stability index of every feature
+and, when 20% or more of the features have shifted (PSI above 0.25), warns that the model may be blind and that a
+random sample should be reviewed too. The drift check needs no labels.
+
+Limits: it reads only the Elliptic feature layout (anonymised features), so it is a research and training tool
+for analysts, not a scorer for raw blockchain data; the PSI limits are common rules of thumb, not tuned here.
+
 ## Run
 ```bash
 python3 -m pytest -q
