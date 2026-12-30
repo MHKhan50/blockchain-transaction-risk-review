@@ -129,6 +129,10 @@ Results are in `results/graph_sweep/`.
 - Kipf, T. N. and Welling, M. (2017). Semi-supervised classification with graph convolutional networks. ICLR.
 - Hamilton, W. L., Ying, R. and Leskovec, J. (2017). Inductive representation learning on large graphs. NeurIPS.
 
+## Datasets, models and demos
+
+- Model (Hugging Face): <https://huggingface.co/MHkhan50/elliptic-bitcoin-risk-ranker-gbm>
+
 ## Licence and citation
 Code: MIT. See `CITATION.cff`. The Elliptic data is CC BY-NC-ND 4.0 (see the Kaggle page) and is not redistributed; the trained model on Hugging Face is for non-commercial research only.
 
